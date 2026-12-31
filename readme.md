@@ -7,4 +7,3 @@ git clone https://github.com/mazezen/SDL2-t
 cd SDL2-t
 cmake -B build
 cmake --build build -j
-```
