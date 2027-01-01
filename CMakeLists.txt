@@ -34,7 +34,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(SDL2_image)
 
-# 3. 扫描示例源码
+# 3. 拉取或查找 SDL2_ttf 
+set(SDL2TTF_VENDORED ON CACHE BOOL "" FORCE) # 自动使用内置 FreeType，防止本机缺少依赖报错
+set(SDL2TTF_HARFBUZZ OFF CACHE BOOL "" FORCE) # 关闭 HarfBuzz 排版，加快编译
+FetchContent_Declare(
+    SDL2_ttf
+    GIT_REPOSITORY    https://github.com/libsdl-org/SDL_ttf.git
+    GIT_TAG           SDL2
+    GIT_SHALLOW       TRUE
+    FIND_PACKAGE_ARGS CONFIG QUIET
+)
+FetchContent_MakeAvailable(SDL2_ttf)
+
+# 4. 扫描示例源码
 file(GLOB EXAMPLE_SOURCES CONFIGURE_DEPENDS 
     "${CMAKE_CURRENT_SOURCE_DIR}/Examples/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Examples/*.c"
@@ -51,13 +63,14 @@ foreach(SOURCE_FILE ${EXAMPLE_SOURCES})
     target_link_libraries(${TARGET_NAME} PRIVATE 
         SDL2::SDL2
         SDL2_image::SDL2_image
+        SDL2_ttf::SDL2_ttf
     )
 
-    # if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Content")
-    #     add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
-    #         COMMAND ${CMAKE_COMMAND} -E copy_driectory
-    #         "${CMAKE_CURRENT_SOURCE_DIR}/Content"
-    #         "$<TARGET_FILE_DIR:${TARGET_NAME}>/Content" 
-    # )
-    # endif()
+    if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Content")
+        add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Content"
+            "$<TARGET_FILE_DIR:${TARGET_NAME}>/Content" 
+    )
+    endif()
 endforeach()
