@@ -109,7 +109,7 @@ int main(int argc, char **argv)
             }
         }
 
-         SDL_SetRenderDrawColor(renderer, 30, 60, 114, 255);
+        SDL_SetRenderDrawColor(renderer, 30, 60, 114, 255);
         SDL_RenderClear(renderer);
 
         SDL_Rect rect = {250, 180, 300, 240};
